@@ -1,0 +1,10 @@
+{
+  "name": "Gatodoku — puzles con bigotes",
+  "short_name": "Gatodoku",
+  "description": "Un acogedor rompecabezas de territorios y gatos.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff9ed",
+  "theme_color": "#ef765f",
+  "icons": []
+}

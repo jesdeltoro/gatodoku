@@ -1,0 +1,2 @@
+# Windows shortcuts are local-machine artifacts and do not belong in the web app.
+*.lnk
