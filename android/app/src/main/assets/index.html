@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ef765f">
+  <meta name="description" content="Un acogedor rompecabezas de lógica con gatos, filas, columnas y territorios.">
+  <title>Gatodoku — puzles con bigotes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Gatodoku, inicio">
+        <span class="brand-paw">🐾</span>
+        <span>Gato<span>doku</span></span>
+      </a>
+      <div class="header-actions">
+        <button class="icon-btn" id="soundBtn" aria-label="Activar o desactivar sonido" title="Sonido">🔊</button>
+        <button class="icon-btn" id="rulesBtn" aria-label="Ver las reglas" title="Cómo jugar">?</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="game-card" aria-label="Partida de Gatodoku">
+        <div class="game-heading">
+          <div>
+            <p class="eyebrow">RINCÓN DE LÓGICA</p>
+            <h1>Haz sitio a cada michi</h1>
+          </div>
+          <div class="level-chip">
+            <span>NIVEL</span>
+            <strong id="levelLabel">1</strong>
+          </div>
+        </div>
+
+        <div class="status-row" aria-live="polite">
+          <div class="stat"><span>⏱</span><strong id="timer">00:00</strong></div>
+          <div class="progress-wrap">
+            <span id="progressText">0 de 6 gatos</span>
+            <div class="progress-track"><div id="progressBar"></div></div>
+          </div>
+          <div class="stat"><span>🔥</span><strong id="streak">0</strong></div>
+        </div>
+
+        <div class="board-wrap">
+          <div id="board" class="board" role="grid" aria-label="Tablero del puzle"></div>
+          <div id="toast" class="toast" role="status"></div>
+        </div>
+
+        <div class="mode-switch" aria-label="Herramienta seleccionada">
+          <button class="mode-btn active" data-mode="mark"><span class="x-icon">×</span><span>Descartar</span></button>
+          <button class="mode-btn" data-mode="cat"><span class="cat-icon">🐱</span><span>Colocar gato</span></button>
+        </div>
+
+        <div class="tool-row">
+          <button class="tool-btn" id="undoBtn"><span>↶</span>Deshacer</button>
+          <button class="tool-btn" id="hintBtn"><span>💡</span>Pista <b id="hintCount">3</b></button>
+          <button class="tool-btn" id="solutionBtn"><span>👀</span>Ver solución</button>
+          <button class="tool-btn" id="resetBtn"><span>↻</span>Reiniciar</button>
+        </div>
+      </section>
+
+      <aside class="side-card">
+        <div class="mascot" aria-hidden="true">😺</div>
+        <div>
+          <p class="eyebrow">RECUERDA</p>
+          <h2>Los gatos adoran su espacio</h2>
+          <ul>
+            <li><i>1</i> Un gato en cada fila y columna.</li>
+            <li><i>2</i> Un gato en cada territorio de color.</li>
+            <li><i>3</i> Nunca se tocan, ni en diagonal.</li>
+          </ul>
+          <button class="secondary-btn" id="newGameBtn">Otro puzle <span>→</span></button>
+
+          <div class="records-panel" aria-labelledby="recordsTitle">
+            <div class="records-heading">
+              <div>
+                <p class="eyebrow">SALÓN DE LA FAMA</p>
+                <h3 id="recordsTitle">Mejores tiempos</h3>
+              </div>
+              <button id="clearRecordsBtn" class="clear-records-btn" type="button">Borrar</button>
+            </div>
+            <ol id="recordsList" class="records-list"></ol>
+            <p id="recordsEmpty" class="records-empty">Todavía no hay tiempos guardados.</p>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>Hecho con lógica, té calentito y muchas patitas.</footer>
+  </div>
+
+  <dialog id="rulesDialog">
+    <button class="dialog-close" data-close aria-label="Cerrar">×</button>
+    <div class="dialog-cat">🐈</div>
+    <p class="eyebrow">CÓMO SE JUEGA</p>
+    <h2>Tres reglas, una solución</h2>
+    <div class="rule-grid">
+      <div><span>↔</span><strong>Filas y columnas</strong><p>Debe haber exactamente un gato en cada una.</p></div>
+      <div><span>🎨</span><strong>Territorios</strong><p>Cada zona de color necesita exactamente un gato.</p></div>
+      <div><span>↗</span><strong>Sin vecinos</strong><p>Dos gatos no pueden tocarse, tampoco en diagonal.</p></div>
+    </div>
+    <p class="dialog-tip">Consejo: marca con × las casillas imposibles. Tu progreso se guarda automáticamente.</p>
+    <button class="primary-btn" data-close>¡A jugar!</button>
+  </dialog>
+
+  <dialog id="winDialog" class="win-dialog">
+    <div class="confetti" aria-hidden="true">✦ 🐾 ✦</div>
+    <div class="win-cat">😻</div>
+    <p class="eyebrow">¡RONRONEO TOTAL!</p>
+    <h2>Puzle completado</h2>
+    <p>Has encontrado un rincón perfecto para cada gato.</p>
+    <div class="win-stats">
+      <div><span>Tiempo</span><strong id="winTime">00:00</strong></div>
+      <div><span>Racha</span><strong id="winStreak">1</strong></div>
+    </div>
+    <div class="initials-form">
+      <label for="initialsInput">Tus tres iniciales</label>
+      <div>
+        <input id="initialsInput" type="text" maxlength="3" inputmode="text" autocomplete="off" aria-describedby="initialsMessage">
+        <button class="save-time-btn" id="saveTimeBtn" type="button">Guardar tiempo</button>
+      </div>
+      <p id="initialsMessage" aria-live="polite">Escribe exactamente tres letras.</p>
+    </div>
+    <button class="primary-btn" id="nextLevelBtn">Siguiente nivel →</button>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
