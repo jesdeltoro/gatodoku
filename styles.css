@@ -17,9 +17,12 @@ html { min-height: 100%; background: #f8ead4; }
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100dvh;
   color: var(--ink);
   font-family: "Nunito", system-ui, sans-serif;
   overflow-x: hidden;
+  padding-right: env(safe-area-inset-right);
+  padding-left: env(safe-area-inset-left);
 }
 
 button, a { font: inherit; }
@@ -41,7 +44,12 @@ button { color: inherit; }
   pointer-events: none;
 }
 
-.app-shell { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
+.app-shell {
+  width: min(1120px, calc(100% - 36px));
+  margin: 0 auto;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
 
 .topbar { height: clamp(62px, 9vh, 90px); display: flex; align-items: center; justify-content: space-between; }
 .brand { color: var(--ink); text-decoration: none; font: 800 30px/1 "Baloo 2"; display: flex; align-items: center; gap: 9px; letter-spacing: -.7px; }

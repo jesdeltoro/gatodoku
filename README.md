@@ -21,6 +21,16 @@ python -m http.server 8000
 
 Después visita `http://localhost:8000`.
 
+La versión publicada está disponible en:
+
+```text
+https://jesdeltoro.github.io/gatodoku/
+```
+
+Se puede compartir ese enlace por WhatsApp y abrirlo simultáneamente desde distintos dispositivos. Cada jugador conserva su propia partida y sus récords en el almacenamiento local de su dispositivo.
+
+En iPhone, abre el enlace en Safari, toca **Compartir**, elige **Añadir a pantalla de inicio**, activa **Abrir como app web** y toca **Añadir**.
+
 Los archivos principales son:
 
 - `index.html`: estructura de la interfaz.

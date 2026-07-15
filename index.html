@@ -5,12 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ef765f">
   <meta name="description" content="Un acogedor rompecabezas de lógica con gatos, filas, columnas y territorios.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Gatodoku">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Gatodoku — puzles con bigotes">
+  <meta property="og:description" content="Coloca un gato en cada fila, columna y territorio. ¡Comparte el reto y juega desde cualquier móvil!">
+  <meta property="og:url" content="https://jesdeltoro.github.io/gatodoku/">
+  <meta property="og:image" content="https://jesdeltoro.github.io/gatodoku/preview.png">
   <title>Gatodoku — puzles con bigotes</title>
+  <link rel="canonical" href="https://jesdeltoro.github.io/gatodoku/">
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=14">
+  <link rel="stylesheet" href="styles.css?v=15">
 </head>
 <body>
   <div class="backdrop" aria-hidden="true"></div>
@@ -21,6 +35,7 @@
         <span>Gato<span>doku</span></span>
       </a>
       <div class="header-actions">
+        <button class="icon-btn" id="shareBtn" aria-label="Compartir Gatodoku" title="Compartir">↗</button>
         <button class="icon-btn" id="soundBtn" aria-label="Activar o desactivar sonido" title="Sonido">🔊</button>
         <button class="icon-btn" id="rulesBtn" aria-label="Ver las reglas" title="Cómo jugar">?</button>
       </div>
@@ -131,6 +146,6 @@
     <button class="primary-btn" id="nextLevelBtn">Siguiente nivel →</button>
   </dialog>
 
-  <script src="app.js?v=14"></script>
+  <script src="app.js?v=15"></script>
 </body>
 </html>
