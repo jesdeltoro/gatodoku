@@ -12,6 +12,7 @@
   const toastEl = $("#toast");
   const winDialog = $("#winDialog");
   const rulesDialog = $("#rulesDialog");
+  const PUBLIC_GAME_URL = "https://jesdeltoro.github.io/gatodoku/";
   const STORAGE_KEY = "gatodoku-save-v2";
   const RECORDS_KEY = "gatodoku-records-v1";
 
@@ -398,6 +399,27 @@
     clearTimeout(showToast.timeout); showToast.timeout = setTimeout(() => toastEl.classList.remove("show"), 1900);
   }
 
+  async function shareGame() {
+    const shareData = {
+      title: "Gatodoku — puzles con bigotes",
+      text: "¡Juega a Gatodoku conmigo! Abre el enlace en Safari para instalarlo en tu iPhone.",
+      url: PUBLIC_GAME_URL
+    };
+
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+      } else if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(PUBLIC_GAME_URL);
+        showToast("Enlace copiado");
+      } else {
+        window.prompt("Copia este enlace para compartir Gatodoku:", PUBLIC_GAME_URL);
+      }
+    } catch (error) {
+      if (error.name !== "AbortError") showToast("No se pudo compartir el enlace");
+    }
+  }
+
   function tone(freq, duration) {
     if (!state.sound) return;
     try {
@@ -472,6 +494,7 @@
   $("#newGameBtn").addEventListener("click", () => newGame(false));
   $("#nextLevelBtn").addEventListener("click", () => { winDialog.close(); newGame(true); });
   $("#rulesBtn").addEventListener("click", () => rulesDialog.showModal());
+  $("#shareBtn").addEventListener("click", shareGame);
   $("#soundBtn").addEventListener("click", () => { state.sound = !state.sound; render(); save(); if (state.sound) tone(500, .06); });
   document.querySelectorAll("[data-close]").forEach(btn => btn.addEventListener("click", () => btn.closest("dialog").close()));
   document.addEventListener("keydown", e => {

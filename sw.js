@@ -1,5 +1,15 @@
-const CACHE = "gatodoku-v14";
-const FILES = ["./", "index.html", "styles.css?v=14", "app.js?v=14", "manifest.webmanifest", "assets/cozy-cats-bg.png"];
+const CACHE = "gatodoku-v15";
+const FILES = [
+  "./",
+  "index.html",
+  "styles.css?v=15",
+  "app.js?v=15",
+  "manifest.webmanifest",
+  "assets/cozy-cats-bg.png",
+  "assets/icons/apple-touch-icon.png",
+  "assets/icons/icon-192.png",
+  "assets/icons/icon-512.png"
+];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting()));
