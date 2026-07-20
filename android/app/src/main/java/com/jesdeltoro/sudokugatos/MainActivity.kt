@@ -6,6 +6,8 @@ import android.os.Bundle
 import android.os.SystemClock
 import android.view.ViewGroup
 import android.webkit.WebChromeClient
+import android.webkit.WebResourceError
+import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -25,12 +27,22 @@ class MainActivity : ComponentActivity() {
 
         webView = findViewById(R.id.gameWebView)
         webView.setBackgroundColor(Color.rgb(248, 234, 212))
-        webView.webViewClient = WebViewClient()
+        webView.webViewClient = object : WebViewClient() {
+            override fun onReceivedError(
+                view: WebView?,
+                request: WebResourceRequest?,
+                error: WebResourceError?
+            ) {
+                super.onReceivedError(view, request, error)
+                Toast.makeText(this@MainActivity, "Error al cargar la página", Toast.LENGTH_SHORT).show()
+            }
+        }
         webView.webChromeClient = WebChromeClient()
 
         webView.settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
+            databaseEnabled = true
             allowFileAccess = true
             allowContentAccess = true
             cacheMode = WebSettings.LOAD_CACHE_ELSE_NETWORK
@@ -52,8 +64,14 @@ class MainActivity : ComponentActivity() {
             }
         )
 
-        if (savedInstanceState == null || webView.restoreState(savedInstanceState) == null) {
+        if (savedInstanceState == null) {
             webView.loadUrl(LOCAL_GAME_URL)
+        } else {
+            try {
+                webView.restoreState(savedInstanceState)
+            } catch (e: Exception) {
+                webView.loadUrl(LOCAL_GAME_URL)
+            }
         }
     }
 
